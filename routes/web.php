@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\ContatoController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SobreController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +16,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('teste');
+// });
+
+Route::get('/', [HomeController::class, 'index'])->name('home.index');
+Route::get('/sobre', [SobreController::class,'index'])->name('sobre.index');
+Route::get('/contato', [ContatoController::class,'index'])->name('contato.index');
